@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>.smush | Crush complexity.</title>
+  <meta name="description" content=".smush is a compact programming language with a bytecode VM, SEoLC runtime, embedded standard library, native UI, HTTP support, and a low-ceremony syntax.">
+  <meta name="theme-color" content="#12091f">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="wordmark" href="#top"><span class="wordmark-dot">.</span>smush</a>
+      <nav class="top-nav">
+        <a href="#language">Language</a>
+        <a href="#runtime">Runtime</a>
+        <a href="#stdlib">Stdlib</a>
+        <a href="./docs/index.html">Docs</a>
+        <a href="#install">Install</a>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-ghost" href="./docs/index.html">Read the docs</a>
+        <a class="button button-ghost releases-link" href="https://github.com/smush-language/smush/releases" target="_blank" rel="noreferrer">Download</a>
+        <a class="button button-solid github-link" href="https://github.com/smush-language/smush" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">.smush</p>
+          <h1>Crush complexity.</h1>
+          <p class="hero-lead">
+            A compact language with a bytecode VM, SEoLC-managed runtime, embedded standard library,
+            native UI support, networking, packaging, and a CLI that is meant to feel alive.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-solid" href="#install">Get started</a>
+            <a class="button button-ghost" href="#runtime">Explore the stack</a>
+            <a class="button button-ghost releases-link" href="https://github.com/smush-language/smush/releases" target="_blank" rel="noreferrer">Download smushc</a>
+          </div>
+          <ul class="hero-points">
+            <li>Bytecode-first execution</li>
+            <li>Heavily typed without becoming ceremony-heavy</li>
+            <li>Embedded stdlib and standalone smushc</li>
+          </ul>
+        </div>
+
+        <div class="hero-panel">
+          <div class="logo-card">
+            <pre id="splash-logo" class="splash-logo" aria-label=".smush splash logo"></pre>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card">
+              <span class="stat-label">Execution</span>
+              <strong>Bytecode VM</strong>
+              <p>Source lowers through semantic analysis, typed IR, optimization, and bytecode.</p>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Memory</span>
+              <strong>SEoLC</strong>
+              <p>Prompt reclamation plus tracing for cyclic data, built for a predictable runtime.</p>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Bundling</span>
+              <strong>Embedded stdlib</strong>
+              <p>The compiler ships with the standard library and splash assets already inside the executable.</p>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Workflow</span>
+              <strong>One tool, full stack</strong>
+              <p>Run, check, build, inspect bytecode, open a REPL, and ship standalone programs from the same CLI.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="feature-ribbon">
+        <div class="ribbon-item">Generics</div>
+        <div class="ribbon-item">Async / await</div>
+        <div class="ribbon-item">HTTP + sockets</div>
+        <div class="ribbon-item">wxWidgets UI</div>
+        <div class="ribbon-item">Packaging</div>
+        <div class="ribbon-item">REPL</div>
+        <div class="ribbon-item">Closures</div>
+        <div class="ribbon-item">Interfaces</div>
+      </section>
+
+      <section id="language" class="section split-section">
+        <div class="section-copy">
+          <p class="eyebrow">Language</p>
+          <h2>Small surface, serious capability.</h2>
+          <p>
+            .smush keeps syntax lean, but the implementation is not a toy. The language supports functions,
+            classes, inheritance, abstract types, interfaces, overloads, generics, unions, intersections,
+            nullability flow analysis, casts, match, exceptions, async, and first-class closures.
+          </p>
+          <p>
+            The goal is not "minimal at all costs." The goal is readable code that scales into real tooling,
+            desktop apps, command-line tools, services, and packaged bytecode modules without turning every
+            program into a ceremony contest.
+          </p>
+        </div>
+        <div class="code-panel">
+<pre><code><span class="tok-key">import</span> <span class="tok-str">"std::http"</span>
+<span class="tok-key">import</span> <span class="tok-str">"std::ui::app"</span>
+<span class="tok-key">import</span> <span class="tok-str">"std::ui::window"</span>
+
+<span class="tok-key">type</span> <span class="tok-type">Maybe</span><span class="tok-op">&lt;</span><span class="tok-type">T</span><span class="tok-op">&gt;</span> <span class="tok-op">=</span> <span class="tok-type">T</span> <span class="tok-op">|</span> <span class="tok-type">Null</span>
+
+<span class="tok-key">interface</span> <span class="tok-type">Named</span> <span class="tok-op">{</span>
+    <span class="tok-key">fn</span> <span class="tok-fn">name</span><span class="tok-op">():</span> <span class="tok-type">String</span>
+<span class="tok-op">}</span>
+
+<span class="tok-key">abstract</span> <span class="tok-key">class</span> <span class="tok-type">WidgetBase</span> <span class="tok-op">{</span>
+    <span class="tok-key">public</span> <span class="tok-key">fn</span> <span class="tok-fn">label</span><span class="tok-op">():</span> <span class="tok-type">String</span> <span class="tok-op">=&gt;</span> <span class="tok-str">"widget"</span>
+<span class="tok-op">}</span>
+
+<span class="tok-key">class</span> <span class="tok-type">Badge</span> <span class="tok-key">extends</span> <span class="tok-type">WidgetBase</span> <span class="tok-key">implements</span> <span class="tok-type">Named</span> <span class="tok-op">{</span>
+    <span class="tok-prop">text</span><span class="tok-op">:</span> <span class="tok-type">String</span> <span class="tok-op">=</span> <span class="tok-str">"smush"</span>
+
+    <span class="tok-key">public</span> <span class="tok-key">constructor</span><span class="tok-op">(</span><span class="tok-prop">text</span><span class="tok-op">:</span> <span class="tok-type">String</span><span class="tok-op">)</span> <span class="tok-op">=&gt;</span> <span class="tok-op">{</span>
+        <span class="tok-key">self</span><span class="tok-op">.</span><span class="tok-prop">text</span> <span class="tok-op">=</span> <span class="tok-prop">text</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-key">public</span> <span class="tok-key">fn</span> <span class="tok-fn">name</span><span class="tok-op">():</span> <span class="tok-type">String</span> <span class="tok-op">=&gt;</span> <span class="tok-key">self</span><span class="tok-op">.</span><span class="tok-prop">text</span>
+    <span class="tok-key">public</span> <span class="tok-key">fn</span> <span class="tok-fn">label</span><span class="tok-op">():</span> <span class="tok-type">String</span> <span class="tok-op">=&gt;</span> <span class="tok-str">"badge:"</span> <span class="tok-op">+</span> <span class="tok-key">self</span><span class="tok-op">.</span><span class="tok-prop">text</span>
+<span class="tok-op">}</span>
+
+<span class="tok-key">fn</span> <span class="tok-fn">headline</span><span class="tok-op">(</span><span class="tok-prop">named</span><span class="tok-op">:</span> <span class="tok-type">Named</span><span class="tok-op">):</span> <span class="tok-type">String</span> <span class="tok-op">=&gt;</span> <span class="tok-prop">named</span><span class="tok-op">.</span><span class="tok-fn">name</span><span class="tok-op">()</span></code></pre>
+        </div>
+      </section>
+
+      <section id="capabilities" class="section">
+        <div class="section-heading">
+          <p class="eyebrow">Capabilities</p>
+          <h2>One language, multiple kinds of software.</h2>
+          <p>
+            .smush is designed as a complete stack rather than a syntax experiment. The same toolchain can back
+            desktop UI, services, command-line tools, packaged bytecode applications, and embedded standard-library workflows.
+          </p>
+        </div>
+        <div class="examples-grid">
+          <article class="example-card"><h3>Desktop apps</h3><p>Native UI through the .smush-named std::ui::* layer over the runtime backend.</p></article>
+          <article class="example-card"><h3>Services + web</h3><p>Networking, HTTP helpers, JSON support, async primitives, and packageable bytecode modules.</p></article>
+          <article class="example-card"><h3>Tooling + automation</h3><p>Filesystem, process, environment, testing helpers, REPL support, and a self-contained CLI.</p></article>
+        </div>
+      </section>
+
+      <section id="runtime" class="section">
+        <div class="section-heading">
+          <p class="eyebrow">Runtime + VM</p>
+          <h2>Built as a coherent toolchain.</h2>
+          <p>
+            .smush is not just syntax on top of another host environment. The repository implements the
+            frontend, typed IR, optimizer, bytecode format, VM, package formats, SEoLC runtime, native builtins,
+            and an embedded standard library.
+          </p>
+        </div>
+        <div class="pillars">
+          <article class="pillar"><h3>Frontend</h3><p>Lexer, parser, semantic analysis, type checking, nullability flow, generic constraints, and signature compatibility.</p></article>
+          <article class="pillar"><h3>IR + optimization</h3><p>Typed IR with validation, pretty-printing, constant folding, dead code elimination, propagation, and simplification.</p></article>
+          <article class="pillar"><h3>Bytecode</h3><p>Dedicated module format, bytecode lowering, standalone .smbc packaging, and a bytecode-first execution path.</p></article>
+          <article class="pillar"><h3>SEoLC</h3><p>Refcount-driven prompt cleanup plus tracing for cyclic graphs, rooted explicitly through the VM/runtime.</p></article>
+        </div>
+        <div class="process-flow">
+          <div class="flow-step">source</div><div class="flow-arrow">-&gt;</div>
+          <div class="flow-step">semantic pass</div><div class="flow-arrow">-&gt;</div>
+          <div class="flow-step">typed IR</div><div class="flow-arrow">-&gt;</div>
+          <div class="flow-step">optimizer</div><div class="flow-arrow">-&gt;</div>
+          <div class="flow-step">bytecode</div><div class="flow-arrow">-&gt;</div>
+          <div class="flow-step">VM + SEoLC</div>
+        </div>
+      </section>
+
+      <section id="stdlib" class="section split-section">
+        <div class="section-copy">
+          <p class="eyebrow">Standard library</p>
+          <h2>Shipped with the compiler.</h2>
+          <p>
+            smushc embeds the .smush standard library, so stdlib imports work without a loose stdlib/
+            folder next to your executable. The runtime and the .smush wrappers ship together.
+          </p>
+          <p>
+            Public modules currently cover text, collections, iterators, math, system access, I/O,
+            serialization, networking, async workflows, testing, result helpers, crypto, and UI.
+          </p>
+        </div>
+        <div class="module-grid">
+          <article class="module-card"><h3>Core</h3><p>std::strings, std::math, std::json, std::bytes, std::result, std::testing</p></article>
+          <article class="module-card"><h3>Collections</h3><p>std::collections::list, std::collections::map, std::collections::set, std::collections::tuple</p></article>
+          <article class="module-card"><h3>Iteration</h3><p>std::iter::core, std::iter::adapters</p></article>
+          <article class="module-card"><h3>System</h3><p>std::fs, std::path, std::time, std::env, std::process, std::io</p></article>
+          <article class="module-card"><h3>Async</h3><p>std::async::task, std::async::channel</p></article>
+          <article class="module-card"><h3>Networking</h3><p>std::net::core, std::net::url, std::http</p></article>
+          <article class="module-card"><h3>Crypto</h3><p>std::random, std::crypto::hash, std::crypto::random</p></article>
+          <article class="module-card"><h3>UI</h3><p>std::ui::app, std::ui::window, std::ui::layout, std::ui::controls, std::ui::dialog, std::ui::theme</p></article>
+        </div>
+      </section>
+
+      <section id="install" class="section split-section">
+        <div class="section-copy">
+          <p class="eyebrow">Get started</p>
+          <h2>One compiler, several workflows.</h2>
+          <p>
+            smushc runs source directly, checks programs without execution, builds packages, dumps IR or bytecode,
+            and starts a REPL. The tool is meant to stay self-contained.
+          </p>
+        </div>
+        <div class="command-stack">
+          <article class="command-card"><h3>Run</h3><pre><code>smushc app.smush</code></pre></article>
+          <article class="command-card"><h3>Check</h3><pre><code>smushc check app.smush</code></pre></article>
+          <article class="command-card"><h3>Build bytecode</h3><pre><code>smushc build app.smush</code></pre></article>
+          <article class="command-card"><h3>REPL</h3><pre><code>smushc repl</code></pre></article>
+        </div>
+      </section>
+
+      <section id="docs" class="section docs-section">
+        <div class="section-heading">
+          <p class="eyebrow">Docs</p>
+          <h2>Read the implementation as it exists now.</h2>
+          <p>The docs below mirror the current state of the toolchain rather than an abstract future language.</p>
+        </div>
+        <div class="docs-grid">
+          <a class="doc-card" href="./docs/index.html"><strong>Docs start</strong><span>Welcome page and navigation across getting started, language, runtime, stdlib, tutorials, and showcase.</span></a>
+          <a class="doc-card" href="./docs/getting-started/index.html"><strong>Getting started</strong><span>Install, first program, CLI, REPL, and the practical path into .smush.</span></a>
+          <a class="doc-card" href="./docs/language/index.html"><strong>Language</strong><span>Syntax, typing, control flow, objects, async, and the main language model.</span></a>
+          <a class="doc-card" href="./docs/runtime/index.html"><strong>Runtime + VM</strong><span>Compiler pipeline, bytecode VM, SEoLC, packages, and runtime behavior.</span></a>
+          <a class="doc-card" href="./docs/stdlib/index.html"><strong>Standard library</strong><span>Module-by-module static docs for strings, collections, I/O, async, networking, crypto, and UI.</span></a>
+          <a class="doc-card" href="./docs/tutorials/index.html"><strong>Tutorials</strong><span>End-to-end walkthroughs for CLI tools, HTTP servers, UI apps, and stdlib usage.</span></a>
+        </div>
+      </section>
+
+      <section class="section callout">
+        <div class="callout-copy">
+          <p class="eyebrow">Project</p>
+          <h2>.smush is for people who want a language to feel sharp, direct, and complete.</h2>
+          <p>Low-ceremony syntax alone is not enough. The compiler, runtime, packaging, standard library, UI layer, and documentation should all feel like one language.</p>
+        </div>
+        <div class="callout-actions">
+          <a class="button button-ghost releases-link" href="https://github.com/smush-language/smush/releases" target="_blank" rel="noreferrer">Download releases</a>
+          <a class="button button-solid github-link" href="https://github.com/smush-language/smush" target="_blank" rel="noreferrer">View on GitHub</a>
+          <a class="button button-ghost" href="#top">Back to top</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div><strong>.smush</strong><span> Crush complexity.</span></div>
+      <div class="footer-links">
+        <a class="github-link" href="https://github.com/smush-language/smush" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="./docs/index.html">Docs</a>
+        <a href="./docs/runtime/index.html">Runtime</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

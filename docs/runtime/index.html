@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Runtime and VM | .smush Docs</title>
+  <meta name="description" content=".smush documentation: Runtime and VM">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <div class="page-shell docs-page-shell">
+    <header class="site-header">
+      <a class="wordmark" href="../../index.html"><span class="wordmark-dot">.</span>smush</a>
+      <nav class="top-nav">
+        <a href="../../index.html">Home</a>
+        <a href="../index.html">Docs</a>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-ghost releases-link" href="https://github.com/smush-language/smush/releases" target="_blank" rel="noreferrer">Download</a>
+        <a class="button button-solid github-link" href="https://github.com/smush-language/smush" target="_blank" rel="noreferrer">Source repo</a>
+      </div>
+    </header>
+
+    <main class="docs-layout">
+      <aside class="docs-sidebar">
+        <div class="docs-sidebar-card">
+          <p class="eyebrow">Docs</p>
+          <h2>Runtime and VM</h2>
+          <p>Static website version of the .smush documentation. No GitHub doc links required.</p>
+        </div>
+        <nav class="docs-tree">
+<section class="doc-nav-group">
+<h3>Docs</h3>
+<ul>
+<li><a href="../index.html">Welcome to the .smush Docs</a></li>
+</ul>
+</section>
+<section class="doc-nav-group">
+<h3>getting-started</h3>
+<ul>
+<li><a href="../getting-started/index.html">Getting Started</a></li>
+<li><a href="../getting-started/installation.html">Installation and Build</a></li>
+<li><a href="../getting-started/first-program.html">Your First Program</a></li>
+<li><a href="../getting-started/cli-and-repl.html">CLI and REPL</a></li>
+</ul>
+</section>
+<section class="doc-nav-group">
+<h3>language</h3>
+<ul>
+<li><a href="../language/index.html">Language</a></li>
+<li><a href="../language/overview.html">Language Overview</a></li>
+<li><a href="../language/types.html">Types</a></li>
+<li><a href="../language/functions.html">Functions and Closures</a></li>
+<li><a href="../language/control-flow.html">Control Flow and Errors</a></li>
+<li><a href="../language/objects.html">Objects and Interfaces</a></li>
+<li><a href="../language/async.html">Async and Concurrency Model</a></li>
+</ul>
+</section>
+<section class="doc-nav-group">
+<h3>runtime</h3>
+<ul>
+<li><a class="active" href="index.html">Runtime and VM</a></li>
+<li><a href="compiler-pipeline.html">Compiler Pipeline</a></li>
+<li><a href="bytecode-vm.html">Bytecode VM</a></li>
+<li><a href="seolc.html">SEoLC</a></li>
+<li><a href="packages.html">Packages and Formats</a></li>
+<li><a href="ui-runtime.html">UI Runtime</a></li>
+</ul>
+</section>
+<section class="doc-nav-group">
+<h3>stdlib</h3>
+<ul>
+<li><a href="../stdlib/index.html">Standard Library Reference</a></li>
+</ul>
+</section>
+<section class="doc-nav-group">
+<h3>stdlib / core</h3>
+<ul>
+<li><a href="../stdlib/core/index.html">Stdlib Core</a></li>
+<li><a href="../stdlib/core/strings.html">std::strings</a></li>
+<li><a href="../stdlib/core/math.html">std::math</a></li>
+<li><a href="../stdlib/core/json.html">std::json</a></li>
+<li><a href="../stdlib/core/bytes.html">std::bytes</a></li>
+<li><a href="../stdlib/core/result.html">std::result</a></li>
+<li><a href="../stdlib/core/testing.html">std::testing</a></li>
+<li><a href="../stdlib/core/random.html">std::random</a></li>
+</ul>
+</section>
+<section class="doc-nav-group">
+<h3>stdlib / collections</h3>
+<ul>
+<li><a href="../stdlib/collections/index.html">Stdlib Collections</a></li>
+<li><a href="../stdlib/collections/list.html">std::collections::list</a></li>
+<li><a href="../stdlib/collections/tuple.html">std::collections::tuple</a></li>
+<li><a href="../stdlib/collections/map.html">std::collections::map</a></li>
+<li><a href="../stdlib/collections/set.html">std::collections::set</a></li>
+<li><a href="../stdlib/collections/iter-core.html">std::iter::core</a></li>
+<li><a href="../stdlib/collections/iter-adapters.html">std::iter::adapters</a></li>
+</ul>
+</section>
+<section class="doc-nav-group">
+<h3>stdlib / system</h3>
+<ul>
+<li><a href="../stdlib/system/index.html">Stdlib System</a></li>
+<li><a href="../stdlib/system/fs.html">std::fs</a></li>
+<li><a href="../stdlib/system/path.html">std::path</a></li>
+<li><a href="../stdlib/system/time.html">std::time</a></li>
+<li><a href="../stdlib/system/env.html">std::env</a></li>
+<li><a href="../stdlib/system/process.html">std::process</a></li>
+<li><a href="../stdlib/system/io.html">std::io</a></li>
+</ul>
+</section>
+<section class="doc-nav-group">
+<h3>stdlib / async</h3>
+<ul>
+<li><a href="../stdlib/async/index.html">Stdlib Async</a></li>
+<li><a href="../stdlib/async/task.html">std::async::task</a></li>
+<li><a href="../stdlib/async/channel.html">std::async::channel</a></li>
+</ul>
+</section>
+<section class="doc-nav-group">
+<h3>stdlib / net</h3>
+<ul>
+<li><a href="../stdlib/net/index.html">Stdlib Networking</a></li>
+<li><a href="../stdlib/net/core.html">std::net::core</a></li>
+<li><a href="../stdlib/net/url.html">std::net::url</a></li>
+<li><a href="../stdlib/net/http.html">std::http</a></li>
+</ul>
+</section>
+<section class="doc-nav-group">
+<h3>stdlib / crypto</h3>
+<ul>
+<li><a href="../stdlib/crypto/index.html">Stdlib Crypto</a></li>
+<li><a href="../stdlib/crypto/hash.html">std::crypto::hash</a></li>
+<li><a href="../stdlib/crypto/random.html">std::crypto::random</a></li>
+</ul>
+</section>
+<section class="doc-nav-group">
+<h3>stdlib / ui</h3>
+<ul>
+<li><a href="../stdlib/ui/index.html">Stdlib UI</a></li>
+<li><a href="../stdlib/ui/app.html">std::ui::app</a></li>
+<li><a href="../stdlib/ui/window.html">std::ui::window</a></li>
+<li><a href="../stdlib/ui/layout.html">std::ui::layout</a></li>
+<li><a href="../stdlib/ui/controls.html">std::ui::controls</a></li>
+<li><a href="../stdlib/ui/dialog.html">std::ui::dialog</a></li>
+<li><a href="../stdlib/ui/theme.html">std::ui::theme</a></li>
+</ul>
+</section>
+<section class="doc-nav-group">
+<h3>tutorials</h3>
+<ul>
+<li><a href="../tutorials/index.html">Tutorials</a></li>
+<li><a href="../tutorials/cli-tool.html">Tutorial: Build a CLI Tool</a></li>
+<li><a href="../tutorials/stdlib-tour.html">Tutorial: Stdlib Tour</a></li>
+<li><a href="../tutorials/http-server.html">Tutorial: Build a Simple HTTP Server</a></li>
+<li><a href="../tutorials/ui-app.html">Tutorial: Build a UI App</a></li>
+</ul>
+</section>
+<section class="doc-nav-group">
+<h3>showcase</h3>
+<ul>
+<li><a href="../showcase/index.html">Showcase</a></li>
+<li><a href="../showcase/language-tour.html">Showcase: Language Tour</a></li>
+<li><a href="../showcase/patterns.html">Showcase: Patterns</a></li>
+</ul>
+</section>
+
+        </nav>
+      </aside>
+
+      <section class="docs-content">
+        <article class="docs-article">
+<h1>Runtime and VM</h1>
+<p>This section explains how <code>.smush</code> programs are analyzed, lowered, packaged, executed, and managed at runtime.</p>
+<p>Pages:</p>
+<ul>
+<li>Compiler Pipeline</li>
+<li>Bytecode VM</li>
+<li>SEoLC</li>
+<li>Packages and Formats</li>
+<li>UI Runtime</li>
+</ul>
+<p>Use this section when you want implementation context rather than just language syntax.</p>
+
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div><strong>.smush</strong><span> Crush complexity.</span></div>
+      <div class="footer-links">
+        <a href="../index.html">Docs</a>
+        <a class="releases-link" href="https://github.com/smush-language/smush/releases" target="_blank" rel="noreferrer">Download</a>
+        <a class="github-link" href="https://github.com/smush-language/smush" target="_blank" rel="noreferrer">Source repo</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
